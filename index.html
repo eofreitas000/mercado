@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#167a45">
+  <meta name="description" content="Demonstração de supermercado online. Monte seu carrinho e envie seu pedido pelo WhatsApp.">
+  <title>Mercado Fácil | Demonstração</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Página inicial">
+        <div class="logo-placeholder">SUA LOGO AQUI</div>
+        <div><strong>Mercado Fácil</strong><small>Seu supermercado online</small></div>
+      </a>
+      <div class="header-actions">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="O que você procura?"></label>
+        <button class="cart-button" id="openCart" aria-label="Abrir carrinho">🛒 <span>Carrinho</span><b id="cartCount">0</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div>
+          <span class="eyebrow">MERCADO FÁCIL • DEMONSTRAÇÃO</span>
+          <h1>Suas compras do dia a dia,<br><em>sem sair de casa.</em></h1>
+          <p>Escolha seus produtos, monte sua lista e envie o pedido diretamente pelo WhatsApp.</p>
+          <a href="#produtos" class="primary-link">Ver produtos <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-circle">🛍️</div><span class="floating f1">🥑</span><span class="floating f2">🍊</span><span class="floating f3">🥖</span></div>
+      </div>
+    </section>
+
+    <section class="container benefits">
+      <div><span>🚚</span><p><b>Entrega disponível</b><small>Em compras acima de R$ 100,00</small></p></div>
+      <div><span>🏪</span><p><b>Retire na loja</b><small>Escolha a retirada no checkout</small></p></div>
+      <div><span>💬</span><p><b>Pedido pelo WhatsApp</b><small>Confirme tudo diretamente com a loja</small></p></div>
+    </section>
+
+    <section class="container shop" id="produtos">
+      <div class="section-heading">
+        <div><span class="eyebrow green">ESCOLHA SEUS PRODUTOS</span><h2>Compre por seção</h2></div>
+        <span class="demo-label">Catálogo demonstrativo</span>
+      </div>
+      <nav class="category-nav" id="categoryNav" aria-label="Seções de produtos"></nav>
+      <div id="productSections"></div>
+      <div id="noResults" class="empty-state hidden">Nenhum produto encontrado. Tente outra busca.</div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><div class="logo-placeholder footer-logo">SUA LOGO AQUI</div><p>Site demonstrativo • Preços e produtos ilustrativos</p><small>© <span id="year"></span> Mercado Fácil</small></div></footer>
+
+  <div class="overlay hidden" id="productOverlay">
+    <section class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="close" data-close="productOverlay" aria-label="Fechar">×</button>
+      <div class="modal-product-emoji" id="modalEmoji"></div>
+      <div class="modal-product-info"><span class="eyebrow green" id="modalCategory"></span><h2 id="modalName"></h2><p id="modalDescription"></p><strong class="modal-price" id="modalPrice"></strong>
+        <div class="quantity-control"><button id="modalMinus" aria-label="Diminuir">−</button><b id="modalQty">1</b><button id="modalPlus" aria-label="Aumentar">+</button></div>
+        <button class="primary-button full" id="addToCart">Adicionar ao carrinho</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay hidden" id="cartOverlay">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-header"><div><span class="eyebrow green">SEU PEDIDO</span><h2 id="cartTitle">Meu carrinho</h2></div><button class="close" data-close="cartOverlay" aria-label="Fechar">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-bottom">
+        <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+        <p class="cart-hint">A entrega está disponível para pedidos acima de R$ 100,00. Você também pode retirar na loja.</p>
+        <button class="primary-button full" id="goCheckout">Continuar para identificação</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="overlay hidden" id="checkoutOverlay">
+    <section class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="close" data-close="checkoutOverlay" aria-label="Fechar">×</button>
+      <span class="eyebrow green">QUASE LÁ</span><h2 id="checkoutTitle">Como você quer receber?</h2>
+      <form id="checkoutForm">
+        <label>Seu nome<input name="name" required maxlength="80" placeholder="Nome completo"></label>
+        <fieldset><legend>Método de recebimento</legend>
+          <label class="choice"><input type="radio" name="fulfillment" value="Retirada na loja" checked> <span><b>Retirada na loja</b><small>Combine o horário pelo WhatsApp</small></span></label>
+          <label class="choice" id="deliveryChoice"><input type="radio" name="fulfillment" value="Entrega em endereço"> <span><b>Entrega em endereço</b><small>Disponível em compras acima de R$ 100,00</small></span></label>
+          <p class="form-note" id="deliveryNotice">Adicione produtos até atingir R$ 100,00 para liberar a entrega.</p>
+        </fieldset>
+        <label id="addressField" class="hidden">Endereço para entrega<textarea name="address" rows="2" placeholder="Rua, número, bairro e referência"></textarea></label>
+        <label>Forma de pagamento<select name="payment" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option></select></label>
+        <label id="changeField" class="hidden">Precisa de troco para quanto?<input name="change" placeholder="Ex.: R$ 100,00"></label>
+        <div class="checkout-total"><span>Valor dos produtos</span><strong id="checkoutTotal">R$ 0,00</strong></div>
+        <p class="form-note">O pedido será enviado ao WhatsApp para confirmação. Este site é apenas uma demonstração e não processa pagamentos.</p>
+        <button class="primary-button full" type="submit">Enviar pedido pelo WhatsApp <span>↗</span></button>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
